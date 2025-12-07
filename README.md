@@ -23,8 +23,8 @@ Follow these instructions to set up the project locally.
 
 1.  **Clone the repository**:
     ```bash
-    git clone https://github.com/yourusername/asterisk-config-builder.git
-    cd asterisk-config-builder/pbx-flow
+    git clone https://github.com/lunox-dev/pbx.git
+    cd pbx
     ```
 
 2.  **Install dependencies**:
