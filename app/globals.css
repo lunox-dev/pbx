@@ -1,26 +1,270 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.625rem;
+
+  /* User Palette: #4F6D7A, #C0D6DF, #DBE9EE, #4A6FA5, #166088 */
+
+  --background: #DBE9EE;
+  --foreground: #166088;
+
+  --card: #ffffff;
+  --card-foreground: #166088;
+
+  --popover: #ffffff;
+  --popover-foreground: #166088;
+
+  --primary: #166088;
+  --primary-foreground: #ffffff;
+
+  --secondary: #C0D6DF;
+  --secondary-foreground: #166088;
+
+  --muted: #C0D6DF;
+  --muted-foreground: #4F6D7A;
+
+  --accent: #4A6FA5;
+  --accent-foreground: #ffffff;
+
+  --destructive: oklch(0.577 0.245 27.325);
+
+  --border: #4F6D7A;
+  --input: #4F6D7A;
+  --ring: #166088;
+
+  --chart-1: #4F6D7A;
+  --chart-2: #C0D6DF;
+  --chart-3: #DBE9EE;
+  --chart-4: #4A6FA5;
+  --chart-5: #166088;
+
+  --sidebar: #4F6D7A;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #166088;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #4A6FA5;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #C0D6DF;
+  --sidebar-ring: #C0D6DF;
+}
+
+.dark {
+  /* Dark mode adjustments if needed, for now mapping to darker versions or keeping consistent */
+  --background: #1a262b;
+  /* Darker version of #4F6D7A */
+  --foreground: #DBE9EE;
+
+  --card: #2c3e45;
+  --card-foreground: #DBE9EE;
+
+  --popover: #2c3e45;
+  --popover-foreground: #DBE9EE;
+
+  --primary: #4A6FA5;
+  --primary-foreground: #ffffff;
+
+  --secondary: #4F6D7A;
+  --secondary-foreground: #DBE9EE;
+
+  --muted: #4F6D7A;
+  --muted-foreground: #C0D6DF;
+
+  --accent: #166088;
+  --accent-foreground: #ffffff;
+
+  --destructive: oklch(0.704 0.191 22.216);
+
+  --border: #4A6FA5;
+  --input: #4A6FA5;
+  --ring: #C0D6DF;
+
+  --sidebar: #1a262b;
+  --sidebar-foreground: #DBE9EE;
+  --sidebar-primary: #4A6FA5;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #4F6D7A;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #4A6FA5;
+  --sidebar-ring: #4A6FA5;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Better focus styles */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+
+  /* Premium card styles with subtle shadows */
+  .card {
+    @apply shadow-sm hover:shadow-md transition-shadow duration-300;
+  }
+
+  /* Smooth transitions for interactive elements */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    @apply transition-colors duration-200;
+  }
+
+  /* Enhanced input focus states */
+  input:focus,
+  select:focus,
+  textarea:focus {
+    @apply ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Glassmorphism effect for modals and popovers */
+  .glass-effect {
+    @apply backdrop-blur-md bg-background/80 border border-border/50;
+  }
+
+  /* Smooth animations for collapsibles */
+  [data-state="open"] {
+    animation: slideDown 200ms ease-out;
+  }
+
+  [data-state="closed"] {
+    animation: slideUp 200ms ease-out;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    to {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  /* Fade in animation for cards */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 300ms ease-out;
+  }
+
+  /* Pulse animation for loading states */
+  @keyframes pulse-subtle {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  .animate-pulse-subtle {
+    animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@layer utilities {
+
+  /* Text gradient utilities */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+
+  /* Scrollbar styling */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-muted/30 rounded-full;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full hover:bg-muted-foreground/50;
+  }
 }
